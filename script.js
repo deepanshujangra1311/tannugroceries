@@ -434,8 +434,30 @@ document.addEventListener("keydown", (e) => {
     closeCart();
     navLinks.classList.remove("active");
     mobileToggle.classList.remove("active");
+    // Close chatbot
+    const chatWidget = document.getElementById("chatbotWidget");
+    if (chatWidget) chatWidget.classList.remove("open");
   }
 });
+
+// ── CHATBOT WIDGET ──
+(function initChatbot() {
+  const widget = document.getElementById("chatbotWidget");
+  const toggleBtn = document.getElementById("chatbotToggle");
+  const minimizeBtn = document.getElementById("chatbotMinimize");
+
+  if (!widget || !toggleBtn) return;
+
+  toggleBtn.addEventListener("click", () => {
+    widget.classList.toggle("open");
+  });
+
+  if (minimizeBtn) {
+    minimizeBtn.addEventListener("click", () => {
+      widget.classList.remove("open");
+    });
+  }
+})();
 
 // ── INIT ──
 document.addEventListener("DOMContentLoaded", () => {
